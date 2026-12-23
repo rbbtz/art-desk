@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You are paying to ship air</title><meta name="description" content="See why a light framed work is billed at nearly three times its weight.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap"><link rel="stylesheet" href="../src/study.css"></head>
+<body><script src="../src/models.js"></script><script src="../src/study.js"></script>
+<script>
+const { Ship } = Models;
+Study({ title: 'You are paying to ship air', height: 600, lede: 'Carriers bill by weight or by space, whichever is more. A framed work is light and flat, so the packing around it often costs more to move than the art.',
+  controls: [{ key: 'w', label: 'Framed width (inches)', type: 'number', min: 1, value: 30 }, { key: 'h', label: 'Framed height (inches)', type: 'number', min: 1, value: 40 }, { key: 'd', label: 'Framed depth (inches)', type: 'number', min: 0.5, value: 2 }, { key: 'weight', label: 'Weight when packed (pounds)', type: 'number', min: 1, value: 45 }, { key: 'pad', label: 'Padding on every side', min: 1, max: 6, step: 0.5, value: 3, show: (v) => `${v} in` }],
+  model(s) { const size = Ship.crate({ ...s, wall: 1 }), slim = Ship.crate({ ...s, pad: Math.max(1, s.pad - 1), wall: 1 }); return { size, bill: Ship.billed(size, s.weight, 139), slim: Ship.billed(slim, s.weight, 139), girth: Ship.girth(size), art: (s.w * s.h * s.d) / size.reduce((a, b) => a * b, 1) }; },
+  headline: (s, r) => (r.bill.space > r.bill.weight ? `It weighs ${r.bill.weight} pounds. You pay for ${r.bill.billed}.` : `Weight sets the price: ${r.bill.billed} pounds`),
+  facts: (s, r) => [['Outside of the crate', `${r.size.join(' x ')} in`], ['Art as a share of the crate', `${Math.round(r.art * 100)}%`], ['With an inch less padding', `${r.slim.billed} pounds`], ['Length plus girth', `${r.girth} in${r.girth > 165 || Math.max(...r.size) > 108 || s.weight > 150 ? ', needs freight' : ''}`]],
+  draw(g, w, h, s, r) { g.fillStyle = '#f4f2f0'; g.fillRect(0, 0, w, h); const [cw, ch, cd] = r.size, k = Math.min((w * 0.5) / cw, (h - 60) / ch, (w * 0.22) / cd), box = (cx, a, b, ia, ib) => { const x = cx - (a * k) / 2, y = h / 2 - (b * k) / 2; g.fillStyle = '#b98f5f'; g.fillRect(x, y, a * k, b * k); g.fillStyle = '#efe6d6'; g.fillRect(x + k, y + k, (a - 2) * k, (b - 2) * k); g.fillStyle = '#8c1d40'; g.fillRect(cx - (ia * k) / 2, h / 2 - (ib * k) / 2, ia * k, ib * k); }; box(w * 0.36, cw, ch, s.w, s.h); box(w * 0.82, cd, ch, s.d, s.h); g.fillStyle = '#15181c'; g.font = '600 24px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('Front', w * 0.36, h - 8); g.fillText('Side', w * 0.82, h - 8); },
+  caption: 'Red is the framed work, cream is padding and tan is the crate wall.',
+  note: 'Uses 139 cubic inches to the pound, the divisor UPS lists for daily rates in the US, and an inch of crate wall. Limits are 150 pounds, 108 inches long and 165 inches in length plus girth. Reduce padding only if the shipper and a conservator agree. Check current rules before booking.' });
+</script></body></html>

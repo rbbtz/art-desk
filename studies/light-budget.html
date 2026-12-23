@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How long can it stay on the wall?</title><meta name="description" content="Works on paper have a yearly allowance of light. See how fast a show spends it.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap"><link rel="stylesheet" href="../src/study.css"></head>
+<body><script src="../src/models.js"></script><script src="../src/study.js"></script>
+<script>
+const axis = (g, x, y, t, a = 'center') => { g.fillStyle = '#5a616a'; g.font = '600 23px system-ui, sans-serif'; g.textAlign = a; g.fillText(t, x, y); };
+const { Light } = Models;
+Study({ title: 'How long can it stay on the wall?', height: 560, lede: 'Light fades works on paper, and the damage adds up. Conservators treat it as a yearly allowance. Spend it all in one exhibition and the work goes back in the dark.',
+  controls: [{ key: 'kind', label: 'Type of work', options: Object.entries(Light.KINDS).map(([k, v]) => [k, v[0]]), value: 'very' }, { key: 'lux', label: 'Light level', min: 10, max: 300, step: 5, value: 80, show: (v) => `${v} lux` }, { key: 'hours', label: 'Hours lit each day', min: 1, max: 24, value: 9 }, { key: 'days', label: 'Days on view', min: 1, max: 365, value: 180 }],
+  model: (s) => ({ limit: Light.days(s.kind, s.lux, s.hours), used: Light.rest(s.kind, s.lux, s.hours, s.days), max: Light.KINDS[s.kind][1] }),
+  headline: (s, r) => (r.used > 1 ? `${s.days} days uses ${r.used >= 2 ? `${r.used.toFixed(1)} years of light` : `${Math.round(r.used * 100)}% of a year's light`}` : `${s.days} days uses ${Math.round(r.used * 100)}% of a year's light`),
+  facts: (s, r) => [['Days until the yearly limit', r.limit >= 365 ? 'All year' : Math.floor(r.limit)], ['Rest in the dark afterward', r.used > s.days / 365 ? `${Math.max(0, Math.round(r.used * 365 - s.days))} days` : 'None needed'], ['Brightest level advised', `${r.max} lux${s.lux > r.max ? ', and yours is over' : ''}`]],
+  draw(g, w, h, s, r) { const X = (d) => 60 + (d / 365) * (w - 100), top = Math.max(1.25, r.used * 1.1), Y = (v) => h - 70 - (v / top) * (h - 110); g.fillStyle = '#fbf3d7'; g.fillRect(X(0), 30, X(s.days) - X(0), h - 100); g.fillStyle = '#e9e6ea'; g.fillRect(X(s.days), 30, X(365) - X(s.days), h - 100); g.strokeStyle = '#1b62b5'; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(X(0), Y(1)); g.lineTo(X(365), Y(1)); g.stroke(); g.setLineDash([]); axis(g, X(365) - 8, Y(1) - 12, 'One year of light', 'right'); g.strokeStyle = '#8c1d40'; g.lineWidth = 8; g.beginPath(); g.moveTo(X(0), Y(0)); g.lineTo(X(s.days), Y(r.used)); g.lineTo(X(365), Y(r.used)); g.stroke(); for (const m of [0, 3, 6, 9, 12]) axis(g, Math.min(w - 60, X((m * 365) / 12)), h - 28, m ? `Month ${m}` : 'Opening'); },
+  caption: 'Yellow is time on view and gray is time in storage. The red line adds up the light.',
+  note: 'Uses the limits published by Museums Galleries Scotland: 50 lux and 100,000 lux-hours a year for very sensitive works, 200 lux and 450,000 for moderately sensitive ones. Other guides set stricter limits. Staying under slows fading and does not stop it, so a conservator should decide for any real work.' });
+</script></body></html>
