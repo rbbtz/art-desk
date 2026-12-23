@@ -36,7 +36,7 @@ Each one also has a tray for comparing results and a link that holds the setting
 - Hanging works in inches or centimeters, reorders by dragging and prints a nail sheet
 - Discounts gives the sentence to put in the agreement
 - Provenance writes the research list
-- Shipping compares one crate for several works with separate crates
+- Shipping compares one crate for several works with separate crates and flags the UPS Large Package fee
 
 ## Decisions
 
@@ -47,7 +47,7 @@ Each one also has a tray for comparing results and a link that holds the setting
 ## Sources
 
 - Light limits: [Museums Galleries Scotland](https://www.museumsgalleriesscotland.org.uk/advice-article/conservation-and-lighting/)
-- Package limits and the 139 divisor: [UPS](https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight)
+- Package limits, the 139 divisor and the Large Package rules: [UPS](https://www.ups.com/us/en/support/shipping-support/shipping-dimensions-weight)
 
 Both were checked on December 23, 2026.
 
