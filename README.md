@@ -4,6 +4,8 @@
 
 [Open the live page](https://rbbtz.github.io/art-desk/)
 
+[![Test](https://github.com/rbbtz/art-desk/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/art-desk/actions/workflows/test.yml)
+
 ![The back of a painting, with a label for each tool](docs/screenshot.png)
 
 Hanging, lending, selling and shipping art all run on small calculations that are easy to get wrong. Sample works are invented. Nothing you type leaves your browser.
@@ -65,7 +67,25 @@ Open `index.html` in a browser. There is nothing to install.
 ```
 git clone https://github.com/rbbtz/art-desk
 cd art-desk
-node --test
+npm test
+```
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
 ```
 
 ## About
