@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#221509', _w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', _w = 600) => {
   g.fillStyle = c;
-  g.font = `${size}px "Saira Stencil One", sans-serif`;
+  g.font = `800 ${size}px "Syne", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -82,7 +82,7 @@ Study({
     },
   ],
   draw(g, w, h, s, r) {
-    g.fillStyle = '#ecd2a4';
+    g.fillStyle = '#ffffff';
     g.fillRect(0, 0, w, h);
     const [W, HH, DD] = r.size,
       ax = 0.5,
@@ -94,7 +94,7 @@ Study({
       sx = DD * ax * 2 * k,
       sy = DD * ay * 2 * k,
       F = (x, y, z) => [X + x * k + z * (sx / DD), Y + y * k - z * (sy / DD)],
-      poly = (p, c, st = '#6b4419') => {
+      poly = (p, c, st = '#111111') => {
         g.beginPath();
         p.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...q));
         g.closePath();
@@ -105,17 +105,17 @@ Study({
         g.stroke();
       };
     // The crate with its front off, so the padding shows.
-    poly([F(0, 0, 0), F(0, 0, DD), F(W, 0, DD), F(W, 0, 0)], '#c99a5c');
-    poly([F(W, 0, 0), F(W, 0, DD), F(W, HH, DD), F(W, HH, 0)], '#a97b42');
-    poly([F(0, 0, 0), F(W, 0, 0), F(W, HH, 0), F(0, HH, 0)], '#b98a4e');
-    poly([F(1, 1, 0), F(W - 1, 1, 0), F(W - 1, HH - 1, 0), F(1, HH - 1, 0)], '#f4efe4', '#8d6a3c');
+    poly([F(0, 0, 0), F(0, 0, DD), F(W, 0, DD), F(W, 0, 0)], '#fff27a');
+    poly([F(W, 0, 0), F(W, 0, DD), F(W, HH, DD), F(W, HH, 0)], '#e6bd00');
+    poly([F(0, 0, 0), F(W, 0, 0), F(W, HH, 0), F(0, HH, 0)], '#ffdf3d');
+    poly([F(1, 1, 0), F(W - 1, 1, 0), F(W - 1, HH - 1, 0), F(1, HH - 1, 0)], '#ffffff', '#111111');
     g.save();
     g.beginPath();
     [F(1, 1, 0), F(W - 1, 1, 0), F(W - 1, HH - 1, 0), F(1, HH - 1, 0)].forEach((q, i) =>
       g[i ? 'lineTo' : 'moveTo'](...q),
     );
     g.clip();
-    g.strokeStyle = '#dcd3c0';
+    g.strokeStyle = '#00c26e';
     g.lineWidth = 2;
     for (let a = -h; a < w; a += 18) {
       g.beginPath();
@@ -126,23 +126,23 @@ Study({
     g.restore();
     const p = (W - s.w) / 2,
       q = (HH - s.h) / 2;
-    poly([F(p, q, 0), F(W - p, q, 0), F(W - p, HH - q, 0), F(p, HH - q, 0)], '#2b2018', '#160f0a');
+    poly([F(p, q, 0), F(W - p, q, 0), F(W - p, HH - q, 0), F(p, HH - q, 0)], '#111111', '#111111');
     const f = Math.min(s.w, s.h) * 0.08;
     poly(
       [F(p + f, q + f, 0), F(W - p - f, q + f, 0), F(W - p - f, HH - q - f, 0), F(p + f, HH - q - f, 0)],
-      '#a3170f',
-      '#160f0a',
+      '#ff4f2e',
+      '#111111',
     );
     // Two scales: what it weighs and what is billed.
     const bx = 860,
       top = Math.max(r.bill.billed, r.bill.weight),
       H = 440,
       base = 620;
-    txt(g, 'Weighs', bx + 80, base + 48, 34, 'center');
-    txt(g, 'Billed as', bx + 290, base + 48, 34, 'center');
+    txt(g, 'Weighs', bx + 80, base + 48, 26, 'center');
+    txt(g, 'Billed as', bx + 290, base + 48, 26, 'center');
     [
-      [r.bill.weight, '#221509', bx],
-      [r.bill.billed, '#a3170f', bx + 210],
+      [r.bill.weight, '#111111', bx],
+      [r.bill.billed, '#ff4f2e', bx + 210],
     ].forEach(([v, c, x]) => {
       const y = (v / top) * H;
       g.fillStyle = c;
@@ -152,6 +152,6 @@ Study({
     void gap;
   },
   caption:
-    'The crate with its lid off. Red is the framed work, the hatched area is padding and tan is the crate.',
+    'The crate with its lid off. Red is the framed work, the hatched area is padding and yellow is the crate.',
   note: 'UPS divides cubic inches by 139 for daily rates and 166 for retail rates in the US. The crate wall is an inch thick. Package limits are 150 pounds, 108 inches long and 165 inches in length plus girth. UPS adds a Large Package fee and bills at least 90 pounds when a box is over 17,280 cubic inches, 110 pounds, 96 inches long or 130 inches in length plus girth. Other fees can apply. Reduce padding only if the shipper and a conservator agree. Rules checked December 2026.',
 });

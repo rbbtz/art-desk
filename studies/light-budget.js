@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#1c1a16', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
   g.fillStyle = c;
-  g.font = `${w} ${size}px "Mulish", sans-serif`;
+  g.font = `${w} ${size}px "Hanken Grotesk", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -40,7 +40,7 @@ Study({
   }),
   mood(b, s) {
     const t = Math.min(1, s.lux / 300);
-    b.style.setProperty('--bg', `hsl(44 ${Math.round(22 + 58 * t)}% ${Math.round(80 + 13 * t)}%)`);
+    b.style.setProperty('--bg', `hsl(54 100% ${Math.round(90 - 32 * t)}%)`);
   },
   headline: (s, r) =>
     r.used >= 2
@@ -68,16 +68,19 @@ Study({
   draw(g, w, h, s, r) {
     const t = Math.min(1, s.lux / 300),
       wall = 470;
-    g.fillStyle = `hsl(40 14% ${Math.round(16 + 34 * t)}%)`;
+    g.fillStyle = '#1f35ff';
     g.fillRect(0, 0, w, wall);
-    const beam = g.createRadialGradient(w / 2, 190, 30, w / 2, 210, 420);
-    beam.addColorStop(0, `rgba(255,240,196,${0.35 + 0.6 * t})`);
-    beam.addColorStop(1, 'rgba(255,240,196,0)');
-    g.fillStyle = beam;
-    g.fillRect(0, 0, w, wall);
-    g.fillStyle = '#111';
+    // The lamp throws a flat cone that gets lighter as the level goes up.
+    g.fillStyle = `hsl(54 100% ${Math.round(58 + 34 * t)}%)`;
+    g.beginPath();
+    g.moveTo(w / 2 - 34, 50);
+    g.lineTo(w / 2 + 34, 50);
+    g.lineTo(w / 2 + 330, wall);
+    g.lineTo(w / 2 - 330, wall);
+    g.fill();
+    g.fillStyle = '#111111';
     g.fillRect(w / 2 - 150, 0, 300, 12);
-    g.fillStyle = '#222';
+    g.fillStyle = '#111111';
     g.beginPath();
     g.moveTo(w / 2 - 24, 12);
     g.lineTo(w / 2 + 24, 12);
@@ -89,21 +92,21 @@ Study({
       mix = (a) => `rgb(${a.map((v) => Math.round(v + (236 - v) * fade)).join(',')})`,
       X = w / 2 - 180,
       Y = 96;
-    g.fillStyle = '#3a2a1d';
+    g.fillStyle = '#111111';
     g.fillRect(X - 26, Y - 26, 412, 332);
-    g.fillStyle = '#faf6ea';
+    g.fillStyle = '#ffffff';
     g.fillRect(X - 12, Y - 12, 384, 304);
     g.save();
     g.beginPath();
     g.rect(X + 24, Y + 20, 312, 240);
     g.clip();
-    g.fillStyle = mix([120, 180, 210]);
+    g.fillStyle = mix([143, 208, 255]);
     g.fillRect(X, Y, 380, 300);
-    g.fillStyle = mix([246, 190, 90]);
+    g.fillStyle = mix([255, 79, 46]);
     g.beginPath();
     g.arc(X + 262, Y + 84, 34, 0, 7);
     g.fill();
-    g.fillStyle = mix([58, 110, 130]);
+    g.fillStyle = mix([31, 53, 255]);
     g.beginPath();
     g.moveTo(X, Y + 180);
     g.quadraticCurveTo(X + 110, Y + 80, X + 210, Y + 176);
@@ -111,7 +114,7 @@ Study({
     g.lineTo(X + 380, Y + 300);
     g.lineTo(X, Y + 300);
     g.fill();
-    g.fillStyle = mix([182, 52, 74]);
+    g.fillStyle = mix([0, 194, 110]);
     for (let k = 0; k < 9; k++) {
       g.beginPath();
       g.ellipse(X + 40 + k * 36, Y + 226 + (k % 3) * 10, 21, 12, 0.3, 0, 7);
@@ -127,12 +130,12 @@ Study({
       ok = Math.max(0, Math.min(s.days, Math.floor(r.limit)));
     g.fillStyle = '#fff';
     g.fillRect(0, wall, w, h - wall);
-    g.fillStyle = '#2d2a26';
+    g.fillStyle = '#111111';
     g.fillRect(L, y0, W, H);
-    g.fillStyle = '#ffd766';
+    g.fillStyle = '#ffdf3d';
     g.fillRect(L, y0, D(ok) - L, H);
     if (s.days > ok) {
-      g.fillStyle = '#d8492b';
+      g.fillStyle = '#ff4f2e';
       g.fillRect(D(ok), y0, D(s.days) - D(ok), H);
     }
     for (let m = 0; m <= 12; m += 3) {
@@ -145,9 +148,9 @@ Study({
         m === 0 ? 'left' : m === 12 ? 'right' : 'center',
       );
     }
-    txt(g, `${Math.round(ok)} days within the allowance`, L, y0 - 22, 28, 'left', '#1c1a16', 700);
+    txt(g, `${Math.round(ok)} days within the allowance`, L, y0 - 22, 28, 'left', '#111111', 700);
     if (s.days > ok)
-      txt(g, `${Math.round(s.days - ok)} days past it`, L + W, y0 - 22, 28, 'right', '#b5330f', 700);
+      txt(g, `${Math.round(s.days - ok)} days past it`, L + W, y0 - 22, 28, 'right', '#b32a10', 700);
     txt(g, `${(s.lux * s.hours * s.days).toLocaleString('en-US')} lux-hours in this show`, L, h - 34, 28);
   },
   caption:

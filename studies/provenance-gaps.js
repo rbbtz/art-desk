@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#2a1a0e', _w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', _w = 600) => {
   g.fillStyle = c;
-  g.font = `${size}px "Special Elite", sans-serif`;
+  g.font = `600 ${size}px "Hanken Grotesk", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -122,42 +122,8 @@ Study({
     ];
   },
   draw(g, w, h, s, r) {
-    // The back of a canvas: stretcher bars, raw linen and a label for each owner.
-    g.fillStyle = '#d9c39a';
+    g.fillStyle = '#ffffff';
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(120,90,50,.13)';
-    g.lineWidth = 1;
-    for (let a = 0; a < w; a += 7) {
-      g.beginPath();
-      g.moveTo(a, 0);
-      g.lineTo(a, h);
-      g.stroke();
-    }
-    for (let a = 0; a < h; a += 7) {
-      g.beginPath();
-      g.moveTo(0, a);
-      g.lineTo(w, a);
-      g.stroke();
-    }
-    g.fillStyle = '#9a7443';
-    g.fillRect(0, 0, w, 46);
-    g.fillRect(0, h - 46, w, 46);
-    g.fillRect(0, 0, 46, h);
-    g.fillRect(w - 46, 0, 46, h);
-    g.fillStyle = '#87632f';
-    for (const [x, y] of [
-      [46, 46],
-      [w - 46, 46],
-      [46, h - 46],
-      [w - 46, h - 46],
-    ]) {
-      g.beginPath();
-      g.moveTo(x, y);
-      g.lineTo(x + (x < 100 ? -46 : 46), y + (y < 100 ? -46 : 46));
-      g.lineWidth = 3;
-      g.strokeStyle = '#6d4f24';
-      g.stroke();
-    }
     const a = s.made,
       b = Math.max(a + 1, s.now),
       X = (y) => 84 + ((y - a) / (b - a)) * (w - 168),
@@ -165,11 +131,11 @@ Study({
     const p = Math.max(a, 1933),
       q = Math.min(b, 1945);
     if (q > p) {
-      g.fillStyle = 'rgba(143,16,32,.2)';
+      g.fillStyle = 'rgba(255,79,46,.28)';
       g.fillRect(X(p), 60, X(q) - X(p), h - 120);
-      txt(g, '1933 to 1945', (X(p) + X(q)) / 2, 92, 23, 'center', '#6f0a17');
+      txt(g, '1933 to 1945', (X(p) + X(q)) / 2, 92, 23, 'center', '#b32a10');
     }
-    g.fillStyle = '#2a1a0e';
+    g.fillStyle = '#111111';
     g.fillRect(84, line, w - 168, 4);
     const span = b - a,
       step = span > 300 ? 100 : span > 160 ? 50 : span > 70 ? 20 : 10;
@@ -181,20 +147,16 @@ Study({
       if (o.to < a || o.from > b) return;
       const x0 = X(Math.max(a, o.from)),
         x1 = Math.max(x0 + 8, X(Math.min(b, o.to)));
-      g.fillStyle = ['#2f5d62', '#7a4b2a'][i % 2];
+      g.fillStyle = ['#1f35ff', '#111111'][i % 2];
       g.fillRect(x0, line - 26, x1 - x0 - 2, 26);
       const lw = 266,
         lx = Math.max(60, Math.min(w - lw - 60, (x0 + x1) / 2 - lw / 2)),
         ly = 102 + (i % 3) * 92;
       g.save();
       g.translate(lx + lw / 2, ly + 42);
-      g.rotate((((i * 37) % 7) - 3) * 0.008);
-      g.strokeStyle = '#2a1a0e';
-      g.lineWidth = 1.5;
-      g.fillStyle = ['#fbf6e6', '#e8efe9', '#f6e7c4'][i % 3];
+      g.fillStyle = ['#fff27a', '#d6ccff', '#9fe8c5'][i % 3];
       g.fillRect(-lw / 2, -42, lw, 86);
-      g.strokeRect(-lw / 2 + 5, -37, lw - 10, 76);
-      g.font = '20px "Special Elite", serif';
+      g.font = '600 20px "Hanken Grotesk", sans-serif';
       const fits = (t) => g.measureText(t).width <= lw - 24,
         rows = [''];
       o.who.split(/\s+/).forEach((word) => {
@@ -209,18 +171,18 @@ Study({
         return c;
       });
       two.forEach((t, k) => txt(g, t, 0, (two.length > 1 ? -14 : -3) + k * 23, 20, 'center'));
-      txt(g, `${o.from} to ${o.to}`, 0, two.length > 1 ? 32 : 23, 20, 'center', '#5a3f1a');
+      txt(g, `${o.from} to ${o.to}`, 0, two.length > 1 ? 32 : 23, 20, 'center', '#111111');
       g.restore();
     });
     r.gaps.forEach((o) => {
       const x0 = X(o.from),
         x1 = X(o.to);
-      g.strokeStyle = o.urgent ? '#8f1020' : '#4a3320';
+      g.strokeStyle = o.urgent ? '#d92b0b' : '#111111';
       g.lineWidth = o.urgent ? 5 : 3;
       g.setLineDash([9, 7]);
       g.strokeRect(x0, line - 30, Math.max(6, x1 - x0), 30);
       g.setLineDash([]);
-      if (o.urgent) txt(g, `Missing ${o.years} years`, (x0 + x1) / 2, line + 92, 28, 'center', '#8f1020');
+      if (o.urgent) txt(g, `Missing ${o.years} years`, (x0 + x1) / 2, line + 92, 28, 'center', '#d92b0b');
     });
   },
   caption:

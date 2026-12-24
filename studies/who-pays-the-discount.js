@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#1f2a52', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
   g.fillStyle = c;
-  g.font = `${w} ${size}px "Courier Prime", sans-serif`;
+  g.font = `${w} ${size}px "Hanken Grotesk", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -8,8 +8,8 @@ const { Sale } = Models,
   m = (x) => `${x < 0 ? '\u2212' : ''}$${Math.abs(Math.round(x)).toLocaleString('en-US')}`,
   WHO = [
     ['shared', 'Split it', '#ffffff'],
-    ['gallery', 'Gallery pays', '#fff3a8'],
-    ['artist', 'Artist pays', '#ffd3dc'],
+    ['gallery', 'Gallery pays', '#fff27a'],
+    ['artist', 'Artist pays', '#ff8fc0'],
   ];
 const CLAUSE = {
   shared: 'Any discount is taken from the price before it is divided between the artist and the gallery.',
@@ -88,7 +88,7 @@ Study({
     el('p', { className: 'clause', text: CLAUSE[s.who] }),
   ],
   draw(g, w, h, s, r) {
-    g.fillStyle = '#c3cddc';
+    g.fillStyle = '#1f35ff';
     g.fillRect(0, 0, w, h);
     const order = [...WHO].sort((a, b) => (a[0] === s.who ? 1 : 0) - (b[0] === s.who ? 1 : 0)),
       sheet = 372;
@@ -98,20 +98,12 @@ Study({
         x = 46 + i * 416,
         y = on ? 34 : 66,
         q = r[who];
-      g.fillStyle = 'rgba(31,42,82,.18)';
-      g.fillRect(x + 7, y + 9, sheet, 580);
       g.fillStyle = col;
       g.fillRect(x, y, sheet, 580);
-      g.fillStyle = '#c3cddc';
-      for (let k = 0; k < 9; k++) {
-        g.beginPath();
-        g.arc(x + 24 + k * 40.5, y + 16, 7, 0, 7);
-        g.fill();
-      }
-      g.strokeStyle = '#1f2a52';
-      g.lineWidth = on ? 5 : 1.5;
+      g.strokeStyle = '#111111';
+      g.lineWidth = on ? 10 : 0.01;
       g.strokeRect(x, y, sheet, 580);
-      txt(g, name, x + 26, y + 82, 38, 'left', '#1f2a52', 700);
+      txt(g, name, x + 26, y + 82, 38, 'left', '#111111', 700);
       const rows = [
         ['Price', m(s.price)],
         [`Discount ${s.discount}%`, m(-q.off)],
@@ -120,21 +112,21 @@ Study({
       ];
       rows.forEach(([a, b], k) => {
         const Y = y + 146 + k * 52;
-        txt(g, a, x + 26, Y, 25, 'left', '#1f2a52', 400);
-        txt(g, b, x + sheet - 26, Y, 25, 'right', '#1f2a52', 400);
-        g.strokeStyle = '#9fb0d0';
+        txt(g, a, x + 26, Y, 25, 'left', '#111111', 400);
+        txt(g, b, x + sheet - 26, Y, 25, 'right', '#111111', 400);
+        g.strokeStyle = '#111111';
         g.lineWidth = 1.5;
         g.beginPath();
         g.moveTo(x + 26, Y + 16);
         g.lineTo(x + sheet - 26, Y + 16);
         g.stroke();
       });
-      txt(g, 'To the gallery', x + 26, y + 372, 25, 'left', '#1f2a52', 400);
-      txt(g, m(q.gallery), x + sheet - 26, y + 372, 25, 'right', '#1f2a52', 700);
-      g.fillStyle = '#1f2a52';
+      txt(g, 'To the gallery', x + 26, y + 372, 25, 'left', '#111111', 400);
+      txt(g, m(q.gallery), x + sheet - 26, y + 372, 25, 'right', '#111111', 700);
+      g.fillStyle = '#111111';
       g.fillRect(x + 26, y + 400, sheet - 52, 4);
-      txt(g, 'To the artist', x + 26, y + 452, 29, 'left', '#1f2a52', 700);
-      txt(g, m(q.artist), x + sheet - 26, y + 526, 62, 'right', '#c0392b', 700);
+      txt(g, 'To the artist', x + 26, y + 452, 29, 'left', '#111111', 700);
+      txt(g, m(q.artist), x + sheet - 26, y + 526, 62, 'right', '#111111', 700);
     });
     void order;
   },

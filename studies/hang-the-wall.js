@@ -1,6 +1,6 @@
-const txt = (g, t, x, y, size = 24, a = 'left', c = '#1b1b1b', w = 600) => {
+const txt = (g, t, x, y, size = 24, a = 'left', c = '#111111', w = 600) => {
   g.fillStyle = c;
-  g.font = `${w} ${size}px "Barlow", sans-serif`;
+  g.font = `${w} ${size}px "Hanken Grotesk", sans-serif`;
   g.textAlign = a;
   g.fillText(t, x, y);
 };
@@ -19,7 +19,7 @@ const parse = (t) =>
       .filter((a) => a.length >= 2 && a[0] > 0 && a[1] > 0)
       .map(([w, h, drop]) => ({ w, h, drop: drop || 0 })),
   write = (l) => l.map((i) => `${i.w}x${i.h}x${i.drop}`).join(', ');
-const C = ['#c4452f', '#1f6f78', '#e2a02b', '#4a4e8a', '#7c9a4b', '#a04a7a'];
+const C = ['#ff4f2e', '#00c26e', '#ffdf3d', '#1f35ff', '#00c26e', '#ff8fc0'];
 let held = null;
 Study({
   title: 'Where does the nail go?',
@@ -145,15 +145,15 @@ Study({
       base = h - 56,
       X = (v) => X0 + v * k,
       Y = (v) => base - v * k;
-    g.fillStyle = '#e9e9e7';
+    g.fillStyle = '#d6ccff';
     g.fillRect(0, 0, w, base);
-    g.fillStyle = '#f7f7f5';
+    g.fillStyle = '#ffffff';
     g.fillRect(X0, 0, s.wall * k, base);
     g.fillStyle = '#fff';
     g.fillRect(X0, base - 16, s.wall * k, 16);
-    g.fillStyle = '#b98a57';
+    g.fillStyle = '#fff27a';
     g.fillRect(0, base, w, 56);
-    g.strokeStyle = '#a57647';
+    g.strokeStyle = '#ffdf3d';
     g.lineWidth = 2;
     for (let a = 0; a < w; a += 110) {
       g.beginPath();
@@ -163,18 +163,18 @@ Study({
     }
     if (s.sofa) {
       const c = s.wall / 2;
-      g.fillStyle = '#6f7f73';
+      g.fillStyle = '#1f35ff';
       g.beginPath();
       g.roundRect(X(c - 42), Y(34), 84 * k, 26 * k, 14);
       g.fill();
-      g.fillStyle = '#84958a';
+      g.fillStyle = '#1f35ff';
       g.beginPath();
       g.roundRect(X(c - 46), Y(24), 92 * k, 19 * k, 12);
       g.fill();
     }
     const px = X(s.wall) - 15 * k;
     if (r.margin > 26) {
-      g.fillStyle = '#c9c9c4';
+      g.fillStyle = '#111111';
       g.beginPath();
       g.arc(px, Y(62), 4.6 * k, 0, 7);
       g.fill();
@@ -185,7 +185,7 @@ Study({
       g.fillRect(px + 0.8 * k, Y(30), 5.2 * k, 30 * k);
     }
     // The blue chalk line an art handler snaps across the wall.
-    g.strokeStyle = '#1d63c4';
+    g.strokeStyle = '#1f35ff';
     g.lineWidth = 2.5;
     g.setLineDash([3, 5]);
     g.beginPath();
@@ -196,7 +196,7 @@ Study({
     r.items.forEach((i, n) => {
       g.fillStyle = 'rgba(0,0,0,.14)';
       g.fillRect(X(i.left) + 6, Y(i.top) + 8, i.w * k, i.h * k);
-      g.fillStyle = '#2a2521';
+      g.fillStyle = '#111111';
       g.fillRect(X(i.left), Y(i.top), i.w * k, i.h * k);
       const m = Math.min(i.w, i.h) * 0.07 * k;
       g.fillStyle = '#fff';
@@ -208,7 +208,7 @@ Study({
       g.beginPath();
       g.arc(X(i.middle), Y(s.center), Math.min(i.w, i.h) * 0.2 * k, n, n + Math.PI);
       g.fill();
-      g.strokeStyle = '#1d63c4';
+      g.strokeStyle = '#1f35ff';
       g.lineWidth = 3;
       g.beginPath();
       g.moveTo(X(i.middle) - 11, Y(i.hook));
@@ -216,7 +216,7 @@ Study({
       g.moveTo(X(i.middle), Y(i.hook) - 11);
       g.lineTo(X(i.middle), Y(i.hook) + 11);
       g.stroke();
-      txt(g, n + 1, X(i.middle), Y(i.bottom) + 30, 23, 'center', '#1d63c4');
+      txt(g, n + 1, X(i.middle), Y(i.bottom) + 30, 23, 'center', '#1f35ff');
     });
   },
   caption:
