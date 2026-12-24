@@ -6,7 +6,7 @@
 
 [![Test](https://github.com/rbbtz/art-desk/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/art-desk/actions/workflows/test.yml)
 
-![The back of a painting, with a label for each tool](docs/screenshot.png)
+![The words The work behind the art in very large type, above one color block per tool](docs/screenshot.png)
 
 Hanging, lending, selling and shipping art all run on small calculations that are easy to get wrong. Sample works are invented. Nothing you type leaves your browser.
 
@@ -22,15 +22,7 @@ Hanging, lending, selling and shipping art all run on small calculations that ar
 
 ## How the design works
 
-The first page is the back of a painting, where registrars and dealers leave their labels. Each tool then uses the real object:
-
-- **Light** is a picture under a lamp that gets brighter as you raise the level
-- **Hanging** is a wall with a chalk line and a person for scale
-- **Discounts** are three copies of one invoice
-- **Provenance** is the canvas back, with a label for each owner
-- **Shipping** is a crate with its lid off
-
-Each one also has a tray for comparing results and a link that holds the settings.
+The set is built like a gallery identity. One very large typeface does the work, on one loud flat color per tool, and white is kept for the art. The typeface is Syne, first drawn for Synesthésies, an art center outside Paris. The drawings stay simple because each one has a single job: where the nail goes, how long the light lasts, who pays.
 
 ## What else they do
 
